@@ -28,6 +28,10 @@ var Tool = mcp.NewTool("reverse-dependencies",
 
 // Handler implements the logic for the reverse dependencies tool.
 func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	if err := bazel.CheckArguments(request.GetArguments(), Tool.InputSchema.Properties); err != nil {
+		return nil, err
+	}
+
 	targetInput, err := request.RequireString("target")
 	if err != nil {
 		return nil, err
@@ -35,6 +39,9 @@ func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolRes
 
 	projectPath, err := request.RequireString("project_path")
 	if err != nil {
+		return nil, err
+	}
+	if err := bazel.ValidateProjectPath(projectPath); err != nil {
 		return nil, err
 	}
 

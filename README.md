@@ -1,6 +1,8 @@
-# Bazel MCP Server (forked from https://github.com/aaomidi/mcp-bazel because I'm waiting on a fix)
+# Bazel MCP Server
 
 This project provides a Model Context Protocol (MCP) server that exposes tools for interacting with Bazel projects.
+
+> Forked from [VhalPurohit/mcp-bazel](https://github.com/VhalPurohit/mcp-bazel), itself forked from [aaomidi/mcp-bazel](https://github.com/aaomidi/mcp-bazel).
 
 **Status:** 🚧 Under Active Development 🚧
 
