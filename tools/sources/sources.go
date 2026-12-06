@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/aaomidi/mcp-bazel/bazel"
+	"github.com/manneskjur/mcp-bazel/bazel"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -26,17 +26,17 @@ var Tool = mcp.NewTool("sources",
 // Handler implements the logic for the sources tool.
 func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	// --- Extract Arguments --- (Direct extraction, no common helpers)
-	target, ok := request.Params.Arguments["target"].(string)
-	if !ok {
-		return nil, errors.New("target must be a string")
+	target, err := request.RequireString("target")
+	if err != nil {
+		return nil, err
 	}
 	if target == "" {
 		return nil, errors.New("target cannot be empty")
 	}
 
-	projectPath, ok := request.Params.Arguments["project_path"].(string)
-	if !ok {
-		return nil, errors.New("project_path must be a string")
+	projectPath, err := request.RequireString("project_path")
+	if err != nil {
+		return nil, err
 	}
 	if projectPath == "" {
 		return nil, errors.New("project_path cannot be empty")

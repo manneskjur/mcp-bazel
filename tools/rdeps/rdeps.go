@@ -2,11 +2,10 @@ package rdeps
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log"
 
-	"github.com/aaomidi/mcp-bazel/bazel"
+	"github.com/manneskjur/mcp-bazel/bazel"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -29,23 +28,17 @@ var Tool = mcp.NewTool("reverse-dependencies",
 
 // Handler implements the logic for the reverse dependencies tool.
 func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	targetInput, ok := request.Params.Arguments["target"].(string)
-	if !ok {
-		return nil, errors.New("target must be a string")
+	targetInput, err := request.RequireString("target")
+	if err != nil {
+		return nil, err
 	}
 
-	projectPath, ok := request.Params.Arguments["project_path"].(string)
-	if !ok {
-		return nil, errors.New("project_path must be a string")
+	projectPath, err := request.RequireString("project_path")
+	if err != nil {
+		return nil, err
 	}
 
-	// MCP sends numbers as float64, so we need to retrieve and convert
-	maxDepthFloat, ok := request.Params.Arguments["max_depth"].(float64)
-	if !ok {
-		log.Printf("Warning: max_depth argument was not a float64, using default -1. Value received: %v", request.Params.Arguments["max_depth"])
-		maxDepthFloat = -1 // Default manually if type assertion fails
-	}
-	maxDepth := int(maxDepthFloat)
+	maxDepth := request.GetInt("max_depth", -1)
 
 	bazelTarget, err := bazel.ResolveInputToBazelTarget(targetInput, projectPath)
 	if err != nil {
