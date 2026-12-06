@@ -4,8 +4,6 @@ This project provides a Model Context Protocol (MCP) server that exposes tools f
 
 > Forked from [VhalPurohit/mcp-bazel](https://github.com/VhalPurohit/mcp-bazel), itself forked from [aaomidi/mcp-bazel](https://github.com/aaomidi/mcp-bazel).
 
-**Status:** 🚧 Under Active Development 🚧
-
 Features and interfaces may change.
 
 ## Features
@@ -42,7 +40,7 @@ Modify the `"command"` path to point to the actual location where `go install` p
 ```json
 {
   "mcpServers": {
-    "mcp-bazel": {
+    "bazel": {
       "command": "/path/to/your/go/bin/mcp-bazel"
     }
   }
