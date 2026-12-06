@@ -10,8 +10,8 @@ import (
 )
 
 // Tool defines the MCP tool for finding reverse dependencies.
-var Tool = mcp.NewTool("reverse-dependencies",
-	mcp.WithDescription("Given a bazel target, or file path, find all other bazel targets that depend on it."),
+var Tool = mcp.NewTool("rdeps",
+	mcp.WithDescription("Provides reverse dependencies (rdeps): given a bazel target, or file path, finds all other bazel targets that depend on it."),
 	mcp.WithString("target",
 		mcp.Required(),
 		mcp.Description("The target to find reverse dependencies for."),
