@@ -25,6 +25,10 @@ var Tool = mcp.NewTool("sources",
 
 // Handler implements the logic for the sources tool.
 func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	if err := bazel.CheckArguments(request.GetArguments(), Tool.InputSchema.Properties); err != nil {
+		return nil, err
+	}
+
 	// --- Extract Arguments --- (Direct extraction, no common helpers)
 	target, err := request.RequireString("target")
 	if err != nil {
@@ -40,6 +44,9 @@ func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolRes
 	}
 	if projectPath == "" {
 		return nil, errors.New("project_path cannot be empty")
+	}
+	if err := bazel.ValidateProjectPath(projectPath); err != nil {
+		return nil, err
 	}
 
 	// --- Execute Logic ---

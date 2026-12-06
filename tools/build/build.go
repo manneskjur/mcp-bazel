@@ -25,6 +25,10 @@ var Tool = mcp.NewTool("build",
 
 // Handler implements the logic for the build tool.
 func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	if err := bazel.CheckArguments(request.GetArguments(), Tool.InputSchema.Properties); err != nil {
+		return nil, err
+	}
+
 	target, err := request.RequireString("target")
 	if err != nil {
 		return nil, err
@@ -36,6 +40,9 @@ func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolRes
 
 	projectPath, err := request.RequireString("project_path")
 	if err != nil {
+		return nil, err
+	}
+	if err := bazel.ValidateProjectPath(projectPath); err != nil {
 		return nil, err
 	}
 
