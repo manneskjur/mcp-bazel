@@ -14,7 +14,7 @@ import (
 
 func _main() error {
 	s := server.NewMCPServer(
-		"bazel-mcp",
+		"bazel",
 		"0.0.1",
 	)
 
