@@ -26,7 +26,7 @@ Install the server using `go install`:
 
 ```bash
 # Ensure your Go environment is set up (GOPATH, GOBIN, etc.)
-go install github.com/aaomidi/mcp-bazel@latest
+go install github.com/manneskjur/mcp-bazel@latest
 ```
 
 This command compiles and installs the `mcp-bazel` binary. By default, it's placed in your `$GOPATH/bin` directory or `$HOME/go/bin` if `GOPATH` is not set. Make sure this location is in your system's `PATH` or note the full path to the binary for the next step.

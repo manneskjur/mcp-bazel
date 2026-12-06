@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/aaomidi/mcp-bazel/bazel"
+	"github.com/manneskjur/mcp-bazel/bazel"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -25,18 +25,18 @@ var Tool = mcp.NewTool("build",
 
 // Handler implements the logic for the build tool.
 func Handler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	target, ok := request.Params.Arguments["target"].(string)
-	if !ok {
-		return nil, errors.New("target must be a string")
+	target, err := request.RequireString("target")
+	if err != nil {
+		return nil, err
 	}
 	// Basic validation: Ensure target isn't empty (more robust validation could be added)
 	if target == "" {
 		return nil, errors.New("target cannot be empty")
 	}
 
-	projectPath, ok := request.Params.Arguments["project_path"].(string)
-	if !ok {
-		return nil, errors.New("project_path must be a string")
+	projectPath, err := request.RequireString("project_path")
+	if err != nil {
+		return nil, err
 	}
 
 	// Build the bazel build arguments

@@ -3,11 +3,11 @@ package main
 import (
 	"log"
 
-	"github.com/aaomidi/mcp-bazel/tools/build"
-	"github.com/aaomidi/mcp-bazel/tools/deps"
-	"github.com/aaomidi/mcp-bazel/tools/rdeps"
-	"github.com/aaomidi/mcp-bazel/tools/sources"
-	"github.com/aaomidi/mcp-bazel/tools/test"
+	"github.com/manneskjur/mcp-bazel/tools/build"
+	"github.com/manneskjur/mcp-bazel/tools/deps"
+	"github.com/manneskjur/mcp-bazel/tools/rdeps"
+	"github.com/manneskjur/mcp-bazel/tools/sources"
+	"github.com/manneskjur/mcp-bazel/tools/test"
 
 	"github.com/mark3labs/mcp-go/server"
 )
